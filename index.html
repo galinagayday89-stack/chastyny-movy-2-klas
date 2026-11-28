@@ -575,16 +575,16 @@ function rOrder(t){
   $("#area").innerHTML=`<div class="sentence" id="sent"><span class="ph">Натискай на слова по черзі…</span></div><div class="chips" id="pool"></div>`;
   const draw=()=>{
     const S=$("#sent");
-    S.innerHTML=built.length?built.map((k,n)=>`<button class="chip right" data-n="${n}">${n===0?t.w[k][0][0].toUpperCase()+t.w[k][0].slice(1):t.w[k][0]}${n===t.w.length-1?".":""}</button>`).join(""):`<span class="ph">Натискай на слова по черзі…</span>`;
+    S.innerHTML=built.length?built.map((k,n)=>`<button class="chip right" data-n="${n}">${n===0?t.w[k][0].toUpperCase()+t.w[k].slice(1):t.w[k]}${n===t.w.length-1?".":""}</button>`).join(""):`<span class="ph">Натискай на слова по черзі…</span>`;
     S.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(solved)return;built.splice(+c.dataset.n,1);draw()});
-    $("#pool").innerHTML=pool.filter(k=>!built.includes(k)).map(k=>`<button class="chip" data-k="${k}">${t.w[k][0]}</button>`).join("");
+    $("#pool").innerHTML=pool.filter(k=>!built.includes(k)).map(k=>`<button class="chip" data-k="${k}">${t.w[k]}</button>`).join("");
     $("#pool").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(solved)return;built.push(+c.dataset.k);tone([520],.05);draw()});
   };
   draw();
   acts(HINT+`<button class="btn sky" id="checkBtn">Перевірити ✓</button>`);
   $("#checkBtn").onclick=()=>{
     if(built.length<t.w.length){owl("Використай усі слова, щоб скласти речення.");return}
-    const words=built.map(k=>t.w[k][0]);
+    const words=built.map(k=>t.w[k]);
     if(words.join(" ")===t.a.join(" "))success($("#checkBtn"));
     else{fail("Слова переплуталися. Натисни на слово в реченні, щоб повернути його назад.")}
   };
